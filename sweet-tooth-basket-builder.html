@@ -1,0 +1,1528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Build Your Perfect Basket | The Sweet Tooth</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: #fafafa;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 24px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+            color: white;
+            padding: 60px 40px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.95;
+        }
+        
+        .content {
+            padding: 60px 40px;
+        }
+        
+        .section {
+            display: none;
+        }
+        
+        .section.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        h2 {
+            font-size: 2rem;
+            color: #1f2937;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #6b7280;
+            font-size: 1.1rem;
+            margin-bottom: 50px;
+        }
+        
+        /* Occasion Grid */
+        .occasion-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+        
+        .occasion-card {
+            background: white;
+            border: 3px solid #e5e7eb;
+            border-radius: 20px;
+            padding: 30px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .occasion-card:hover {
+            transform: translateY(-5px);
+            border-color: #fbbf24;
+            box-shadow: 0 12px 40px rgba(251, 191, 36, 0.15);
+        }
+        
+        .occasion-card .icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+        
+        .occasion-card h3 {
+            font-size: 1.1rem;
+            color: #1f2937;
+            font-weight: 600;
+        }
+        
+        /* Path Selection */
+        .path-selection {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin-top: 40px;
+        }
+        
+        .path-card {
+            background: white;
+            border: 3px solid #e5e7eb;
+            border-radius: 20px;
+            padding: 35px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .path-card:hover {
+            transform: translateY(-5px);
+            border-color: #fbbf24;
+            box-shadow: 0 12px 40px rgba(251, 191, 36, 0.15);
+        }
+        
+        .path-card .icon {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .path-card h3 {
+            font-size: 1.5rem;
+            color: #1f2937;
+            margin-bottom: 12px;
+        }
+        
+        .path-card p {
+            color: #6b7280;
+            font-size: 0.95rem;
+            margin-bottom: 18px;
+            line-height: 1.5;
+        }
+        
+        .path-card ul {
+            list-style: none;
+            margin-bottom: 22px;
+            text-align: left;
+        }
+        
+        .path-card li {
+            padding: 6px 0;
+            color: #374151;
+            font-size: 0.9rem;
+        }
+        
+        .path-card li:before {
+            content: "✓ ";
+            color: #10b981;
+            font-weight: bold;
+            margin-right: 8px;
+        }
+        
+        .fresh-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+        
+        .path-card .btn {
+            background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+            color: white;
+            border: none;
+            padding: 14px 35px;
+            font-size: 1rem;
+            border-radius: 30px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+        
+        .path-card .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 20px rgba(251, 191, 36, 0.3);
+        }
+        
+        /* Basket Grid */
+        .basket-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+        
+        .basket-card {
+            background: white;
+            border: 3px solid #e5e7eb;
+            border-radius: 20px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .basket-card:hover {
+            border-color: #fbbf24;
+            transform: translateY(-5px);
+            box-shadow: 0 12px 35px rgba(251, 191, 36, 0.15);
+        }
+        
+        .basket-card.selected {
+            border-color: #fbbf24;
+            box-shadow: 0 0 0 4px rgba(251, 191, 36, 0.2);
+        }
+        
+        .basket-top {
+            padding: 30px 20px;
+            text-align: center;
+        }
+        
+        .basket-name {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #1f2937;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .basket-icon {
+            font-size: 3.5rem;
+            margin: 15px 0;
+        }
+        
+        .basket-description {
+            font-size: 1.05rem;
+            color: #1f2937;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        
+        .basket-serves {
+            font-size: 0.9rem;
+            color: #6b7280;
+        }
+        
+        .basket-bottom {
+            background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+            padding: 20px;
+            text-align: center;
+            border-top: 2px solid #fbbf24;
+        }
+        
+        .basket-price {
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: #f59e0b;
+        }
+        
+        .popular-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: white;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-top: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        /* Mix Display */
+        .mix-display {
+            background: white;
+            border: 2px solid #e5e7eb;
+            border-radius: 16px;
+            padding: 35px;
+            margin: 30px 0;
+        }
+        
+        .mix-display h3 {
+            color: #f59e0b;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .mix-items {
+            list-style: none;
+            margin-bottom: 25px;
+        }
+        
+        .mix-items li {
+            padding: 12px 0;
+            border-bottom: 1px solid #e5e7eb;
+            font-size: 1.1rem;
+            color: #1f2937;
+        }
+        
+        .mix-items li:last-child {
+            border-bottom: none;
+        }
+        
+        .checkmark {
+            color: #10b981;
+            margin-right: 10px;
+        }
+        
+        /* Choice Buttons */
+        .choice-buttons {
+            display: grid;
+            gap: 15px;
+            margin-top: 30px;
+        }
+        
+        .choice-btn {
+            background: white;
+            border: 3px solid #e5e7eb;
+            border-radius: 15px;
+            padding: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: left;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .choice-btn:hover {
+            border-color: #fbbf24;
+            background: linear-gradient(135deg, #fffbeb 0%, #ffffff 100%);
+        }
+        
+        .choice-btn .emoji {
+            font-size: 2.5rem;
+        }
+        
+        .choice-btn .text h4 {
+            font-size: 1.3rem;
+            color: #1f2937;
+            margin-bottom: 5px;
+        }
+        
+        .choice-btn .text p {
+            color: #6b7280;
+            font-size: 0.95rem;
+        }
+        
+        /* Customizer */
+        .customizer {
+            background: #f9fafb;
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 30px;
+        }
+        
+        .treat-row {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .treat-info {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .treat-emoji {
+            font-size: 2rem;
+        }
+        
+        .treat-name {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #1f2937;
+        }
+        
+        .treat-label {
+            font-size: 0.85rem;
+            color: #9ca3af;
+            margin-top: 3px;
+        }
+        
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .qty-btn {
+            width: 40px;
+            height: 40px;
+            border: 2px solid #fbbf24;
+            background: white;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #f59e0b;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .qty-btn:hover:not(:disabled) {
+            background: #fbbf24;
+            color: white;
+            transform: scale(1.1);
+        }
+        
+        .qty-btn:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+        
+        .qty-display {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #1f2937;
+            min-width: 40px;
+            text-align: center;
+        }
+        
+        /* Progress Bar */
+        .progress-container {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin: 30px 0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.06);
+        }
+        
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .progress-label {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #1f2937;
+        }
+        
+        .progress-count {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #f59e0b;
+        }
+        
+        .progress-bar {
+            height: 30px;
+            background: #e5e7eb;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #fbbf24 0%, #f59e0b 100%);
+            transition: width 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 15px;
+            color: white;
+            font-weight: 600;
+        }
+        
+        /* Upsells Section */
+        .upsells-section {
+            margin-top: 40px;
+        }
+        
+        .upsells-section h3 {
+            font-size: 1.8rem;
+            color: #1f2937;
+            margin-bottom: 10px;
+        }
+        
+        .upsells-section > p {
+            color: #6b7280;
+            font-size: 1rem;
+            margin-bottom: 30px;
+        }
+        
+        .upsell-item {
+            background: white;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+        
+        .upsell-item:hover {
+            border-color: #fbbf24;
+            box-shadow: 0 4px 15px rgba(251, 191, 36, 0.1);
+        }
+        
+        .upsell-info {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex: 1;
+        }
+        
+        .upsell-emoji {
+            font-size: 2.5rem;
+        }
+        
+        .upsell-details h4 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #1f2937;
+            margin-bottom: 4px;
+        }
+        
+        .upsell-details p {
+            font-size: 0.9rem;
+            color: #6b7280;
+            margin: 0;
+        }
+        
+        .upsell-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #f59e0b;
+            margin: 0 20px;
+        }
+        
+        .upsell-select {
+            padding: 10px 16px;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 1rem;
+            background: white;
+            cursor: pointer;
+            color: #1f2937;
+            font-weight: 500;
+        }
+        
+        .upsell-select:focus {
+            outline: none;
+            border-color: #fbbf24;
+        }
+        
+        .add-btn {
+            background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+            color: white;
+            border: none;
+            padding: 10px 24px;
+            border-radius: 20px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .add-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px rgba(251, 191, 36, 0.3);
+        }
+        
+        .add-btn.added {
+            background: #10b981;
+        }
+        
+        .total-box {
+            background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+            border: 3px solid #fbbf24;
+            border-radius: 20px;
+            padding: 40px;
+            margin-top: 40px;
+            text-align: center;
+        }
+        
+        .total-box h3 {
+            font-size: 1.3rem;
+            color: #6b7280;
+            margin-bottom: 10px;
+        }
+        
+        .total-box .total-price {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: #f59e0b;
+            margin-bottom: 25px;
+        }
+        
+        /* Navigation */
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+            padding-top: 30px;
+            border-top: 2px solid #e5e7eb;
+        }
+        
+        .btn {
+            padding: 15px 40px;
+            border: none;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(251, 191, 36, 0.3);
+        }
+        
+        .btn-secondary {
+            background: #f3f4f6;
+            color: #1f2937;
+        }
+        
+        .btn-secondary:hover {
+            background: #e5e7eb;
+        }
+        
+        /* Mobile */
+        @media (max-width: 968px) {
+            .occasion-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .path-selection {
+                grid-template-columns: 1fr;
+            }
+            
+            .basket-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .content {
+                padding: 30px 20px;
+            }
+            
+            .treat-row, .upsell-item {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+            
+            .upsell-info {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>✨ Build Your Perfect Basket</h1>
+            <p>Handcrafted chocolate gift baskets made fresh to order</p>
+        </div>
+        
+        <div class="content">
+            <!-- STEP 1: Choose Category -->
+            <div id="step-occasion" class="section active">
+                <h2>What's the occasion?</h2>
+                <p class="subtitle">Choose a category to get started</p>
+                
+                <div class="path-selection" style="max-width: 800px; margin: 0 auto;">
+                    <div class="path-card" onclick="showOccasions()">
+                        <div class="icon">🎁</div>
+                        <h3>Occasions</h3>
+                        <button class="btn" style="margin-top: 20px;">View Occasions</button>
+                    </div>
+                    
+                    <div class="path-card" onclick="showHolidays()">
+                        <div class="icon">📅</div>
+                        <h3>Holidays</h3>
+                        <button class="btn" style="margin-top: 20px;">View Holidays</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- STEP 1a: Occasions List -->
+            <div id="step-occasions-list" class="section">
+                <h2>Choose Your Occasion</h2>
+                <p class="subtitle">Select the perfect occasion for your gift</p>
+                
+                <div class="occasion-grid">
+                    <div class="occasion-card" onclick="selectOccasion('Birthday')">
+                        <div class="icon">🎂</div>
+                        <h3>Birthday</h3>
+                    </div>
+                    
+                    <div class="occasion-card" onclick="selectOccasion('Anniversary')">
+                        <div class="icon">💑</div>
+                        <h3>Anniversary</h3>
+                    </div>
+                    
+                    <div class="occasion-card" onclick="selectOccasion('Wedding')">
+                        <div class="icon">💍</div>
+                        <h3>Wedding</h3>
+                    </div>
+                    
+                    <div class="occasion-card" onclick="selectOccasion('Bar/Bat Mitzvah')">
+                        <div class="icon">✡️</div>
+                        <h3>Bar/Bat Mitzvah</h3>
+                    </div>
+                    
+                    <div class="occasion-card" onclick="selectOccasion('Corporate Gift')">
+                        <div class="icon">💼</div>
+                        <h3>Corporate Gift</h3>
+                    </div>
+                    
+                    <div class="occasion-card" onclick="selectOccasion('Thank You')">
+                        <div class="icon">🙏</div>
+                        <h3>Thank You</h3>
+                    </div>
+                    
+                    <div class="occasion-card" onclick="selectOccasion('Get Well')">
+                        <div class="icon">💐</div>
+                        <h3>Get Well</h3>
+                    </div>
+                    
+                    <div class="occasion-card" onclick="selectOccasion('Just Because')">
+                        <div class="icon">✨</div>
+                        <h3>Just Because</h3>
+                    </div>
+                    
+                    <div class="occasion-card" onclick="selectOccasion('Love')">
+                        <div class="icon">💝</div>
+                        <h3>Love</h3>
+                    </div>
+                    
+                    <div class="occasion-card" onclick="showCustomOccasion()">
+                        <div class="icon">✍️</div>
+                        <h3>Create My Own</h3>
+                    </div>
+                </div>
+                
+                <!-- Custom Occasion Input -->
+                <div id="custom-occasion-input" style="display: none; margin-top: 40px; text-align: center;">
+                    <h3 style="font-size: 1.5rem; color: #1f2937; margin-bottom: 20px;">What's the occasion?</h3>
+                    <input type="text" id="custom-occasion-text" placeholder="Enter your occasion..." style="width: 100%; max-width: 500px; padding: 15px 20px; font-size: 1.1rem; border: 3px solid #e5e7eb; border-radius: 12px; font-family: inherit;" />
+                    <br><br>
+                    <button class="btn btn-primary" onclick="submitCustomOccasion()">Continue</button>
+                </div>
+            </div>
+            
+            <!-- STEP 1b: Holidays List -->
+            <div id="step-holidays-list" class="section">
+                <h2>Choose Your Holiday</h2>
+                <p class="subtitle">Select the holiday you're celebrating</p>
+                
+                <div class="occasion-grid">
+                    <div class="occasion-card" onclick="selectOccasion('Rosh Hashanah')">
+                        <div class="icon">🍎</div>
+                        <h3>Rosh Hashanah</h3>
+                    </div>
+                    
+                    <div class="occasion-card" onclick="selectOccasion('Yom Kippur')">
+                        <div class="icon">🕊️</div>
+                        <h3>Yom Kippur</h3>
+                    </div>
+                    
+                    <div class="occasion-card" onclick="selectOccasion('Sukkot')">
+                        <div class="icon">🌾</div>
+                        <h3>Sukkot</h3>
+                    </div>
+                    
+                    <div class="occasion-card" onclick="selectOccasion('Hanukkah')">
+                        <div class="icon">🕎</div>
+                        <h3>Hanukkah</h3>
+                    </div>
+                    
+                    <div class="occasion-card" onclick="selectOccasion('Purim')">
+                        <div class="icon">🎭</div>
+                        <h3>Purim</h3>
+                    </div>
+                    
+                    <div class="occasion-card" onclick="selectOccasion('Passover')">
+                        <div class="icon">🍷</div>
+                        <h3>Passover</h3>
+                    </div>
+                    
+                    <div class="occasion-card" onclick="selectOccasion('Shavuot')">
+                        <div class="icon">📜</div>
+                        <h3>Shavuot</h3>
+                    </div>
+                    
+                    <div class="occasion-card" onclick="selectOccasion('General Holiday')">
+                        <div class="icon">🎁</div>
+                        <h3>General Holiday</h3>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- STEP 2: Choose Path -->
+            <div id="step-path" class="section">
+                <h2>How would you like to shop?</h2>
+                <p class="subtitle">Choose the experience that works best for you</p>
+                
+                <div class="path-selection">
+                    <div class="path-card" onclick="selectPath('price')">
+                        <div class="icon">🎯</div>
+                        <h3>Shop by Price</h3>
+                        <p>I have a specific amount to spend</p>
+                        <ul>
+                            <li>Set your price range</li>
+                            <li>See what fits</li>
+                            <li>Simple and fast</li>
+                        </ul>
+                        <div class="fresh-badge">✨ Prepared Fresh</div>
+                        <button class="btn">Shop by Price</button>
+                    </div>
+                    
+                    <div class="path-card" onclick="selectPath('standard')">
+                        <div class="icon">🎁</div>
+                        <h3>Our Signature Selection</h3>
+                        <p>Expertly curated by our chocolatiers</p>
+                        <ul>
+                            <li>Perfectly balanced</li>
+                            <li>Ready to order</li>
+                            <li>Can adjust if needed</li>
+                        </ul>
+                        <div class="fresh-badge">✨ Prepared Fresh</div>
+                        <button class="btn">View Signature</button>
+                    </div>
+                    
+                    <div class="path-card" onclick="selectPath('custom')">
+                        <div class="icon">🍫</div>
+                        <h3>Build Your Own</h3>
+                        <p>Total control over every detail</p>
+                        <ul>
+                            <li>Choose quantities</li>
+                            <li>Pick dietary options</li>
+                            <li>Make it unique</li>
+                        </ul>
+                        <div class="fresh-badge">✨ Prepared Fresh</div>
+                        <button class="btn">Start Building</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Shop by Price -->
+            <div id="step-price" class="section">
+                <h2>Select your price range</h2>
+                <p class="subtitle">Choose what works best for you</p>
+                
+                <div class="basket-grid">
+                    <div class="basket-card" onclick="selectPriceTier(69, 89)">
+                        <div class="basket-top">
+                            <div class="basket-name">$69 – $89</div>
+                            <div class="basket-icon">🎁</div>
+                            <div class="basket-serves">Perfect for small gatherings</div>
+                        </div>
+                        <div class="basket-bottom" style="background: #f9fafb;">
+                            <div class="basket-description" style="color: #6b7280; font-size: 0.9rem;">Serves 10-20 people</div>
+                        </div>
+                    </div>
+                    
+                    <div class="basket-card" onclick="selectPriceTier(99, 149)">
+                        <div class="basket-top">
+                            <div class="basket-name">$99 – $149</div>
+                            <div class="basket-icon">🎁</div>
+                            <div class="basket-serves">Perfect for parties</div>
+                        </div>
+                        <div class="basket-bottom" style="background: #f9fafb;">
+                            <div class="basket-description" style="color: #6b7280; font-size: 0.9rem;">Serves 20-30 people</div>
+                        </div>
+                    </div>
+                    
+                    <div class="basket-card" onclick="selectPriceTier(150, 199)">
+                        <div class="basket-top">
+                            <div class="basket-name">$150 – $199</div>
+                            <div class="basket-icon">🎁</div>
+                            <div class="basket-serves">Perfect for large events</div>
+                        </div>
+                        <div class="basket-bottom" style="background: #f9fafb;">
+                            <div class="basket-description" style="color: #6b7280; font-size: 0.9rem;">Serves 30-40 people</div>
+                        </div>
+                    </div>
+                    
+                    <div class="basket-card" onclick="selectPriceTier(200, 299)">
+                        <div class="basket-top">
+                            <div class="basket-name">$200 – $299</div>
+                            <div class="basket-icon">✨</div>
+                            <div class="basket-serves">Perfect for corporate gifts</div>
+                        </div>
+                        <div class="basket-bottom" style="background: #f9fafb;">
+                            <div class="basket-description" style="color: #6b7280; font-size: 0.9rem;">Serves 40-60 people</div>
+                        </div>
+                    </div>
+                    
+                    <div class="basket-card" onclick="selectPriceTier(300, 500)">
+                        <div class="basket-top">
+                            <div class="basket-name">$300 – $500</div>
+                            <div class="basket-icon">✨</div>
+                            <div class="basket-serves">Perfect for wow factor</div>
+                        </div>
+                        <div class="basket-bottom" style="background: #f9fafb;">
+                            <div class="basket-description" style="color: #6b7280; font-size: 0.9rem;">Serves 60-80 people</div>
+                        </div>
+                    </div>
+                    
+                    <div class="basket-card" onclick="selectPriceTier(500, 999)">
+                        <div class="basket-top">
+                            <div class="basket-name">$500 – $629</div>
+                            <div class="basket-icon">✨</div>
+                            <div class="basket-serves">Ultimate luxury</div>
+                        </div>
+                        <div class="basket-bottom" style="background: #f9fafb;">
+                            <div class="basket-description" style="color: #6b7280; font-size: 0.9rem;">Serves 80-100+ people</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Choose Size -->
+            <div id="step-size" class="section">
+                <h2>Choose Your Basket Size</h2>
+                <p class="subtitle">Pick the perfect size for your occasion</p>
+                
+                <div class="basket-grid">
+                    <div class="basket-card" onclick="selectBasket('Small Round', 27, 59)">
+                        <div class="basket-top">
+                            <div class="basket-name">Small Round</div>
+                            <div class="basket-icon">🎁</div>
+                            <div class="basket-description">27 chocolate pieces</div>
+                            <div class="basket-serves">10" Round Basket</div>
+                        </div>
+                        <div class="basket-bottom">
+                            <div class="basket-price">$59</div>
+                        </div>
+                    </div>
+                    
+                    <div class="basket-card" onclick="selectBasket('Medium Rectangle', 40, 79)">
+                        <div class="basket-top">
+                            <div class="basket-name">Medium Rectangle</div>
+                            <div class="basket-icon">🎁</div>
+                            <div class="basket-description">40 chocolate pieces</div>
+                            <div class="basket-serves">14" Rectangle Basket</div>
+                        </div>
+                        <div class="basket-bottom">
+                            <div class="basket-price">$79</div>
+                        </div>
+                    </div>
+                    
+                    <div class="basket-card" onclick="selectBasket('Large Oval', 60, 119)">
+                        <div class="basket-top">
+                            <div class="basket-name">Large Oval</div>
+                            <div class="basket-icon">🎁</div>
+                            <div class="basket-description">60 chocolate pieces</div>
+                            <div class="basket-serves">16" Oval Basket</div>
+                        </div>
+                        <div class="basket-bottom">
+                            <div class="basket-price">$119</div>
+                            <div class="popular-badge">Most Popular</div>
+                        </div>
+                    </div>
+                    
+                    <div class="basket-card" onclick="selectBasket('Extra Large', 99, 169)">
+                        <div class="basket-top">
+                            <div class="basket-name">Extra Large</div>
+                            <div class="basket-icon">🎁</div>
+                            <div class="basket-description">99 chocolate pieces</div>
+                            <div class="basket-serves">18" Round Basket</div>
+                        </div>
+                        <div class="basket-bottom">
+                            <div class="basket-price">$169</div>
+                        </div>
+                    </div>
+                    
+                    <div class="basket-card" onclick="selectBasket('Giant Oval', 126, 199)">
+                        <div class="basket-top">
+                            <div class="basket-name">Giant Oval</div>
+                            <div class="basket-icon">✨</div>
+                            <div class="basket-description">126 chocolate pieces</div>
+                            <div class="basket-serves">20" Oval Basket</div>
+                        </div>
+                        <div class="basket-bottom">
+                            <div class="basket-price">$199</div>
+                        </div>
+                    </div>
+                    
+                    <div class="basket-card" onclick="selectBasket('Jumbo Rectangle', 165, 249)">
+                        <div class="basket-top">
+                            <div class="basket-name">Jumbo Rectangle</div>
+                            <div class="basket-icon">✨</div>
+                            <div class="basket-description">165 chocolate pieces</div>
+                            <div class="basket-serves">24.5" Rectangle Basket</div>
+                        </div>
+                        <div class="basket-bottom">
+                            <div class="basket-price">$249</div>
+                        </div>
+                    </div>
+                    
+                    <div class="basket-card" onclick="selectBasket('Penultimate', 330, 399)">
+                        <div class="basket-top">
+                            <div class="basket-name">Penultimate</div>
+                            <div class="basket-icon">✨</div>
+                            <div class="basket-description">330 chocolate pieces</div>
+                            <div class="basket-serves">24" Round Basket</div>
+                        </div>
+                        <div class="basket-bottom">
+                            <div class="basket-price">$399</div>
+                        </div>
+                    </div>
+                    
+                    <div class="basket-card" onclick="selectBasket('Supreme', 400, 629)">
+                        <div class="basket-top">
+                            <div class="basket-name">Supreme</div>
+                            <div class="basket-icon">👑</div>
+                            <div class="basket-description">400 chocolate pieces</div>
+                            <div class="basket-serves">30" Round Basket</div>
+                        </div>
+                        <div class="basket-bottom">
+                            <div class="basket-price">$629</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Standard Mix -->
+            <div id="step-standard" class="section">
+                <h2>Your <span id="selectedBasketName">Medium</span> Basket</h2>
+                <p class="subtitle"><span id="selectedTreatCount">40</span> treats • $<span id="selectedPrice">89</span></p>
+                
+                <div class="mix-display">
+                    <h3>Our Signature Selection Includes:</h3>
+                    <ul class="mix-items" id="standardMixList"></ul>
+                    <p style="text-align: center; color: #f59e0b; font-style: italic; margin-top: 15px;">
+                        ✓ Perfectly balanced by our chocolatiers
+                    </p>
+                </div>
+                
+                <div class="choice-buttons">
+                    <div class="choice-btn" onclick="continueToUpsells()">
+                        <div class="emoji">😊</div>
+                        <div class="text">
+                            <h4>Perfect! I'll take it</h4>
+                            <p>Continue with this selection</p>
+                        </div>
+                    </div>
+                    
+                    <div class="choice-btn" onclick="customizeStandard()">
+                        <div class="emoji">✏️</div>
+                        <div class="text">
+                            <h4>Let me adjust it</h4>
+                            <p>Make some changes to the quantities</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Customize -->
+            <div id="step-custom" class="section">
+                <h2>Fill Your <span id="customBasketName">Medium</span> Basket</h2>
+                <p class="subtitle">Adjust quantities to create your perfect mix</p>
+                
+                <div class="progress-container">
+                    <div class="progress-header">
+                        <div class="progress-label">Basket Progress</div>
+                        <div class="progress-count"><span id="currentCount">0</span> / <span id="maxCount">40</span> treats</div>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+                    </div>
+                </div>
+                
+                <div class="customizer">
+                    <div class="treat-row">
+                        <div class="treat-info">
+                            <div class="treat-emoji">🍫</div>
+                            <div>
+                                <div class="treat-name">Truffles</div>
+                                <div class="treat-label">Assorted flavors</div>
+                            </div>
+                        </div>
+                        <div class="quantity-controls">
+                            <button class="qty-btn" onclick="adjustQuantity('truffles', -1)">−</button>
+                            <div class="qty-display" id="qty-truffles">0</div>
+                            <button class="qty-btn" onclick="adjustQuantity('truffles', 1)">+</button>
+                        </div>
+                    </div>
+                    
+                    <div class="treat-row">
+                        <div class="treat-info">
+                            <div class="treat-emoji">🥨</div>
+                            <div>
+                                <div class="treat-name">Chocolate Pretzels</div>
+                                <div class="treat-label">Crunchy & sweet</div>
+                            </div>
+                        </div>
+                        <div class="quantity-controls">
+                            <button class="qty-btn" onclick="adjustQuantity('pretzels', -1)">−</button>
+                            <div class="qty-display" id="qty-pretzels">0</div>
+                            <button class="qty-btn" onclick="adjustQuantity('pretzels', 1)">+</button>
+                        </div>
+                    </div>
+                    
+                    <div class="treat-row">
+                        <div class="treat-info">
+                            <div class="treat-emoji">🍪</div>
+                            <div>
+                                <div class="treat-name">Chocolate Oreos</div>
+                                <div class="treat-label">Classic favorite</div>
+                            </div>
+                        </div>
+                        <div class="quantity-controls">
+                            <button class="qty-btn" onclick="adjustQuantity('oreos', -1)">−</button>
+                            <div class="qty-display" id="qty-oreos">0</div>
+                            <button class="qty-btn" onclick="adjustQuantity('oreos', 1)">+</button>
+                        </div>
+                    </div>
+                    
+                    <div class="treat-row">
+                        <div class="treat-info">
+                            <div class="treat-emoji">🍓</div>
+                            <div>
+                                <div class="treat-name">Dried Fruit</div>
+                                <div class="treat-label">Sweet & healthy</div>
+                            </div>
+                        </div>
+                        <div class="quantity-controls">
+                            <button class="qty-btn" onclick="adjustQuantity('fruit', -1)">−</button>
+                            <div class="qty-display" id="qty-fruit">0</div>
+                            <button class="qty-btn" onclick="adjustQuantity('fruit', 1)">+</button>
+                        </div>
+                    </div>
+                    
+                    <div class="treat-row">
+                        <div class="treat-info">
+                            <div class="treat-emoji">🍡</div>
+                            <div>
+                                <div class="treat-name">Marshmallow Sticks</div>
+                                <div class="treat-label">Fluffy & chocolatey</div>
+                            </div>
+                        </div>
+                        <div class="quantity-controls">
+                            <button class="qty-btn" onclick="adjustQuantity('marshmallows', -1)">−</button>
+                            <div class="qty-display" id="qty-marshmallows">0</div>
+                            <button class="qty-btn" onclick="adjustQuantity('marshmallows', 1)">+</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div style="background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%); border-radius: 12px; padding: 20px; margin-top: 25px;">
+                    <h4 style="color: #f59e0b; margin-bottom: 10px;">💡 Have a simple request?</h4>
+                    <p style="color: #6b7280; font-size: 0.9rem; margin-bottom: 15px;">
+                        e.g. "No pretzels, extra fruit" or "All dark chocolate only"
+                    </p>
+                    <textarea id="specialRequests" placeholder="Enter your special requests here..." style="width: 100%; padding: 15px; border: 2px solid #e5e7eb; border-radius: 8px; font-family: inherit; font-size: 1rem; resize: vertical; min-height: 80px;"></textarea>
+                </div>
+                
+                <div style="text-align: center; margin-top: 30px;">
+                    <button class="btn btn-primary" style="width: 100%; max-width: 400px;" onclick="continueToUpsells()">Continue to Add-Ons →</button>
+                </div>
+            </div>
+            
+            <!-- UPSELLS PAGE -->
+            <div id="step-upsells" class="section">
+                <h2>Make it Extra Special</h2>
+                <p class="subtitle">Add premium treats to wow your recipient</p>
+                
+                <div class="upsells-section">
+                    <h3>Premium Add-Ons</h3>
+                    <p>Elevate your gift with these delicious extras</p>
+                    
+                    <!-- Dubai Chocolate -->
+                    <div class="upsell-item">
+                        <div class="upsell-info">
+                            <div class="upsell-emoji">🍫</div>
+                            <div class="upsell-details">
+                                <h4>Dubai Chocolate Bar</h4>
+                                <p>Our viral sensation • Pistachio cream filling</p>
+                            </div>
+                        </div>
+                        <select class="upsell-select" id="dubai-select" onchange="updateTotal()">
+                            <option value="0">Select Size</option>
+                            <option value="12">Small - $12</option>
+                            <option value="19">Medium - $19</option>
+                            <option value="26">Large - $26</option>
+                            <option value="49">XL - $49</option>
+                        </select>
+                    </div>
+                    
+                    <!-- Chocolate Chip Cookies -->
+                    <div class="upsell-item">
+                        <div class="upsell-info">
+                            <div class="upsell-emoji">🍪</div>
+                            <div class="upsell-details">
+                                <h4>Gourmet Cookies (6-pack)</h4>
+                                <p>Choose: Chocolate Chip, White Chocolate Macadamia, or Oatmeal Raisin</p>
+                            </div>
+                        </div>
+                        <select class="upsell-select" id="cookies-select" onchange="updateTotal()">
+                            <option value="0">Select Flavor</option>
+                            <option value="3">Chocolate Chip - $3</option>
+                            <option value="3">White Chocolate Macadamia - $3</option>
+                            <option value="3">Oatmeal Raisin - $3</option>
+                        </select>
+                    </div>
+                    
+                    <!-- Chocolate Chip Brownies -->
+                    <div class="upsell-item">
+                        <div class="upsell-info">
+                            <div class="upsell-emoji">🍰</div>
+                            <div class="upsell-details">
+                                <h4>Chocolate Chip Brownies (6-pack)</h4>
+                                <p>Rich and decadent • Fresh baked</p>
+                            </div>
+                        </div>
+                        <div class="upsell-price">$15</div>
+                        <button class="add-btn" onclick="addUpsell('brownies', 15, this)">Add</button>
+                    </div>
+                    
+                    <!-- Pecan Pralines -->
+                    <div class="upsell-item">
+                        <div class="upsell-info">
+                            <div class="upsell-emoji">🥜</div>
+                            <div class="upsell-details">
+                                <h4>Pecan Pralines (6-pack)</h4>
+                                <p>Southern classic • Buttery and sweet</p>
+                            </div>
+                        </div>
+                        <div class="upsell-price">$18</div>
+                        <button class="add-btn" onclick="addUpsell('pralines', 18, this)">Add</button>
+                    </div>
+                    
+                    <!-- Truffles -->
+                    <div class="upsell-item">
+                        <div class="upsell-info">
+                            <div class="upsell-emoji">🍫</div>
+                            <div class="upsell-details">
+                                <h4>Assorted Truffles (6-pack)</h4>
+                                <p>Handcrafted chocolate truffles • Chef's selection</p>
+                            </div>
+                        </div>
+                        <div class="upsell-price">$15</div>
+                        <button class="add-btn" onclick="addUpsell('truffles', 15, this)">Add</button>
+                    </div>
+                    
+                    <!-- Marshmallow Sticks -->
+                    <div class="upsell-item">
+                        <div class="upsell-info">
+                            <div class="upsell-emoji">🍡</div>
+                            <div class="upsell-details">
+                                <h4>Marshmallow Stick</h4>
+                                <p>Chocolate-dipped marshmallow on a stick</p>
+                            </div>
+                        </div>
+                        <div class="upsell-price">$7 each</div>
+                        <div class="quantity-controls">
+                            <button class="qty-btn" onclick="adjustMarshmallowQty(-1)">−</button>
+                            <div class="qty-display" id="marshmallow-qty">0</div>
+                            <button class="qty-btn" onclick="adjustMarshmallowQty(1)">+</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Custom Chocolate Bar -->
+                    <div class="upsell-item">
+                        <div class="upsell-info">
+                            <div class="upsell-emoji">🎨</div>
+                            <div class="upsell-details">
+                                <h4>Custom Personalized Chocolate Bar</h4>
+                                <p>Your Design, In Chocolate • Upload your design and we make it edible on premium chocolate bar!</p>
+                            </div>
+                        </div>
+                        <div class="upsell-price">$8</div>
+                        <button class="add-btn" onclick="addUpsell('custom-bar', 8, this)">Add</button>
+                    </div>
+                    
+                    <!-- Balloons -->
+                    <div class="upsell-item">
+                        <div class="upsell-info">
+                            <div class="upsell-emoji">🎈</div>
+                            <div class="upsell-details">
+                                <h4>Celebration Balloons</h4>
+                                <p>Add festive balloons to your gift</p>
+                            </div>
+                        </div>
+                        <div class="upsell-price">$7</div>
+                        <button class="add-btn" onclick="addUpsell('balloons', 7, this)">Add</button>
+                    </div>
+                </div>
+                
+                <!-- Total Box -->
+                <div class="total-box">
+                    <h3>Your Order Total</h3>
+                    <div class="total-price" id="totalPrice">$89</div>
+                    <button class="btn btn-primary" style="padding: 18px 60px; font-size: 1.2rem;" onclick="goToCheckout()">Continue to Checkout</button>
+                </div>
+            </div>
+            
+            <!-- Navigation -->
+            <div class="navigation" id="mainNavigation">
+                <button class="btn btn-secondary" onclick="goBack()">← Back</button>
+                <button class="btn btn-primary" onclick="goNext()">Continue →</button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        let selectedOccasion = '';
+        let selectedPath = '';
+        let basketData = { name: '', capacity: 0, price: 0 };
+        let quantities = { truffles: 0, pretzels: 0, oreos: 0, fruit: 0, marshmallows: 0 };
+        const standardMix = { truffles: 0.30, pretzels: 0.25, oreos: 0.20, fruit: 0.15, marshmallows: 0.10 };
+        let addedUpsells = [];
+        let basePrice = 0;
+        
+        function showOccasions() {
+            showStep('step-occasions-list');
+        }
+        
+        function showHolidays() {
+            showStep('step-holidays-list');
+        }
+        
+        function selectOccasion(occasion) {
+            selectedOccasion = occasion;
+            showStep('step-path');
+        }
+        
+        function showCustomOccasion() {
+            document.getElementById('custom-occasion-input').style.display = 'block';
+            document.querySelector('#step-occasions-list .occasion-grid').style.display = 'none';
+        }
+        
+        function submitCustomOccasion() {
+            const customText = document.getElementById('custom-occasion-text').value.trim();
+            if (customText) {
+                selectedOccasion = customText;
+                showStep('step-path');
+            } else {
+                alert('Please enter an occasion');
+            }
+        }
+        
+        function selectPath(path) {
+            selectedPath = path;
+            if (path === 'price') {
+                showStep('step-price');
+            } else {
+                showStep('step-size');
+            }
+        }
+        
+        function selectPriceTier(minPrice, maxPrice) {
+            showStep('step-size');
+        }
+        
+        function selectBasket(name, capacity, price) {
+            basketData = { name, capacity, price };
+            basePrice = price;
+            
+            document.querySelectorAll('.basket-card').forEach(card => card.classList.remove('selected'));
+            event.target.closest('.basket-card').classList.add('selected');
+            
+            document.getElementById('selectedBasketName').textContent = name;
+            document.getElementById('selectedTreatCount').textContent = capacity;
+            document.getElementById('selectedPrice').textContent = price;
+            document.getElementById('customBasketName').textContent = name;
+            document.getElementById('maxCount').textContent = capacity;
+            
+            if (selectedPath === 'standard') {
+                generateStandardMix();
+                setTimeout(() => showStep('step-standard'), 300);
+            } else {
+                setTimeout(() => showStep('step-custom'), 300);
+            }
+        }
+        
+        function generateStandardMix() {
+            const list = document.getElementById('standardMixList');
+            list.innerHTML = '';
+            
+            const items = [
+                { name: 'Assorted Truffles', qty: Math.round(basketData.capacity * standardMix.truffles) },
+                { name: 'Chocolate-Dipped Pretzels', qty: Math.round(basketData.capacity * standardMix.pretzels) },
+                { name: 'Chocolate-Dipped Oreos', qty: Math.round(basketData.capacity * standardMix.oreos) },
+                { name: 'Dried Fruit Pieces', qty: Math.round(basketData.capacity * standardMix.fruit) },
+                { name: 'Marshmallow Sticks', qty: Math.round(basketData.capacity * standardMix.marshmallows) }
+            ];
+            
+            items.forEach(item => {
+                const li = document.createElement('li');
+                li.innerHTML = `<span class="checkmark">✓</span> ${item.qty} ${item.name}`;
+                list.appendChild(li);
+            });
+            
+            quantities.truffles = items[0].qty;
+            quantities.pretzels = items[1].qty;
+            quantities.oreos = items[2].qty;
+            quantities.fruit = items[3].qty;
+            quantities.marshmallows = items[4].qty;
+        }
+        
+        function customizeStandard() {
+            document.getElementById('qty-truffles').textContent = quantities.truffles;
+            document.getElementById('qty-pretzels').textContent = quantities.pretzels;
+            document.getElementById('qty-oreos').textContent = quantities.oreos;
+            document.getElementById('qty-fruit').textContent = quantities.fruit;
+            document.getElementById('qty-marshmallows').textContent = quantities.marshmallows;
+            updateProgress();
+            showStep('step-custom');
+        }
+        
+        function adjustQuantity(treat, change) {
+            const currentTotal = Object.values(quantities).reduce((a, b) => a + b, 0);
+            const newQty = quantities[treat] + change;
+            if (newQty < 0) return;
+            if (change > 0 && currentTotal >= basketData.capacity) {
+                alert(`Your basket is full! Maximum capacity: ${basketData.capacity} treats`);
+                return;
+            }
+            quantities[treat] = newQty;
+            document.getElementById(`qty-${treat}`).textContent = newQty;
+            updateProgress();
+        }
+        
+        function updateProgress() {
+            const total = Object.values(quantities).reduce((a, b) => a + b, 0);
+            const percentage = (total / basketData.capacity) * 100;
+            document.getElementById('currentCount').textContent = total;
+            document.getElementById('progressFill').style.width = percentage + '%';
+            const isFull = total >= basketData.capacity;
+            document.querySelectorAll('.qty-btn').forEach(btn => {
+                if (btn.textContent === '+') btn.disabled = isFull;
+            });
+        }
+        
+        function continueToUpsells() {
+            showStep('step-upsells');
+            updateTotal();
+        }
+        
+        function addUpsell(name, price, button) {
+            addedUpsells.push({ name, price });
+            updateTotal();
+            button.textContent = 'Added ✓';
+            button.classList.add('added');
+            setTimeout(() => {
+                button.textContent = 'Add';
+                button.classList.remove('added');
+            }, 2000);
+        }
+        
+        function updateTotal() {
+            let total = basePrice;
+            const dubaiSelect = document.getElementById('dubai-select');
+            if (dubaiSelect) {
+                total += parseInt(dubaiSelect.value) || 0;
+            }
+            addedUpsells.forEach(item => {
+                total += item.price;
+            });
+            document.getElementById('totalPrice').textContent = '$' + total;
+        }
+        
+        function goToCheckout() {
+            alert('Proceeding to Shopify checkout! 🎉');
+        }
+        
+        function showStep(step) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.getElementById(step).classList.add('active');
+            const nav = document.getElementById('mainNavigation');
+            if (step === 'step-upsells') {
+                nav.style.display = 'none';
+            } else {
+                nav.style.display = 'flex';
+            }
+        }
+        
+        function goBack() {
+            const activeStep = document.querySelector('.section.active').id;
+            const stepOrder = ['step-occasion', 'step-path', 'step-price', 'step-size', 'step-standard', 'step-custom', 'step-upsells'];
+            const currentIndex = stepOrder.indexOf(activeStep);
+            if (currentIndex > 0) {
+                showStep(stepOrder[currentIndex - 1]);
+            }
+        }
+        
+        function goNext() {
+            const activeStep = document.querySelector('.section.active').id;
+            if (activeStep === 'step-custom') {
+                continueToUpsells();
+            } else if (activeStep === 'step-standard') {
+                continueToUpsells();
+            }
+        }
+    </script>
+</body>
+</html>
